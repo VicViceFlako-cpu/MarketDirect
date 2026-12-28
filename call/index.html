@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Call | Market Direct</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --ink: #0b1b33; --soft: #51607a; --go: #15803d; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b1424; --ink: #eef2fa; --soft: #a5b1c6; --go: #15803d; } }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; padding: 24px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;
+    background: var(--bg); color: var(--ink); text-align: center;
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+  p { margin: 0; color: var(--soft); max-width: 30ch; }
+  a {
+    display: block; width: 100%; max-width: 320px; padding: 18px 24px; border-radius: 999px;
+    background: var(--go); color: #ffffff; font-size: 20px; font-weight: 600; text-decoration: none;
+  }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <h1 id="number">No number to call</h1>
+  <a id="call" hidden>Call</a>
+  <p id="note">Open this page from the Call button in your widget.</p>
+<script>
+  // The number comes after the # in the address, so it stays in this browser and is never sent to the website.
+  // Only 10-digit US and Canada numbers are accepted.
+  function start() {
+    var digits = location.hash.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+    if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(digits)) return;
+    var tel = "tel:+1" + digits;
+    var link = document.getElementById("call");
+    document.getElementById("number").textContent = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+    document.getElementById("note").textContent = "If nothing pops up, tap Call.";
+    link.href = tel;
+    link.hidden = false;
+    // Take the number out of the address bar and the browser history.
+    history.replaceState(null, "", location.pathname);
+    location.href = tel;
+  }
+  addEventListener("load", function () { setTimeout(start, 50); });
+  addEventListener("hashchange", start);
+</script>
+</body>
+</html>
