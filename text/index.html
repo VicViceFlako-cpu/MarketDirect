@@ -34,7 +34,7 @@
   <a id="send" hidden>Open Messages</a>
   <p id="note">Open this page from the Text button in your widget.</p>
 <script>
-  // The address ends in #<10-digit number>.<YYYYMMDDHHMM of the call>. That part stays in this browser and is never sent to the website.
+  // The address ends in #<10-digit number>.<YYYYMMDDHHMM of the call>.<first name>. The name can be left out. That part stays in this browser and is never sent to the website.
   // Nothing is sent from here: Messages opens with the text filled in, and the person taps Send.
   var NAME = "Victor", COMPANY = "JB Creative Marketing", ROLE = "Sales Agent";
   function when(d) {
@@ -43,12 +43,18 @@
     var day = days === 0 ? "today" : days === 1 ? "tomorrow" : "on " + d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
     return day + " at " + time;
   }
+  function firstName(text) {
+    var name = "";
+    try { name = decodeURIComponent(text || "").trim(); } catch (e) {}
+    return /^\p{L}[\p{L}\p{M}'\u2019-]{1,29}$/u.test(name) ? name : "";
+  }
   function start() {
-    var m = /^#1?([2-9]\d{2}[2-9]\d{6})\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(location.hash);
+    var m = /^#1?([2-9]\d{2}[2-9]\d{6})\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(?:\.([^.]*))?$/.exec(location.hash);
     if (!m) return;
     var d = new Date(+m[2], +m[3] - 1, +m[4], +m[5], +m[6]);
     if (isNaN(d)) return;
-    var body = "Hi, this is " + NAME + " with " + COMPANY + ". We have a phone interview " + when(d) + " for the " + ROLE + " position. Does that still work for you? I'm looking forward to speaking with you.";
+    var first = firstName(m[7]);
+    var body = "Hi" + (first ? " " + first : "") + ", this is " + NAME + " with " + COMPANY + ". We have a phone interview " + when(d) + " for the " + ROLE + " position. Does that still work for you? I'm looking forward to speaking with you.";
     var url = "sms:+1" + m[1] + "?&body=" + encodeURIComponent(body);
     document.getElementById("number").textContent = "(" + m[1].slice(0, 3) + ") " + m[1].slice(3, 6) + "-" + m[1].slice(6);
     var box = document.getElementById("message"), link = document.getElementById("send");
