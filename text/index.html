@@ -48,7 +48,7 @@
     if (!m) return;
     var d = new Date(+m[2], +m[3] - 1, +m[4], +m[5], +m[6]);
     if (isNaN(d)) return;
-    var body = "Hi, this is " + NAME + " with " + COMPANY + ". We have a phone interview " + when(d) + " for the " + ROLE + " position. Does that still work for you? If not, no problem, just let me know what time is better.";
+    var body = "Hi, this is " + NAME + " with " + COMPANY + ". We have a phone interview " + when(d) + " for the " + ROLE + " position. Does that still work for you? I'm looking forward to speaking with you.";
     var url = "sms:+1" + m[1] + "?&body=" + encodeURIComponent(body);
     document.getElementById("number").textContent = "(" + m[1].slice(0, 3) + ") " + m[1].slice(3, 6) + "-" + m[1].slice(6);
     var box = document.getElementById("message"), link = document.getElementById("send");
